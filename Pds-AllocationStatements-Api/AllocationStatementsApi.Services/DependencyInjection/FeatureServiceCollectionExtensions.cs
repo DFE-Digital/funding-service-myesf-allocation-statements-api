@@ -23,7 +23,14 @@ namespace AllocationStatementsApi.Services.DependencyInjection
         /// <returns>A reference to this instance after the operation has completed.</returns>
         public static IServiceCollection AddFeatureServices(this IServiceCollection services, IConfiguration configuration)
         {
-            services.AddSingleton<IAllocationRepository>(s => CosmosHelper.GetCosmosDbRepository(services, configuration));
+            if (configuration.GetValue<bool>("UseCosmosDb"))
+            {
+                services.AddSingleton<IAllocationRepository>(s => CosmosHelper.GetCosmosDbRepository(services, configuration));
+            }
+            else
+            {
+                services.AddSingleton<IAllocationRepository>(s => MongoDbHelper.GetMongoDbRepository(services, configuration));                
+            }
             services.AddSingleton<IAllocationSearchService>(s => SearchHelper.GetAzureAllocationSearchService(configuration));
 
             services.AddTransient(typeof(IAuthenticationService<>), typeof(AuthenticationService<>));
