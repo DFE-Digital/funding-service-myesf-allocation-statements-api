@@ -2,7 +2,7 @@ using AllocationStatementsApi.Services.Helpers;
 using AllocationStatementsApi.Services.Interfaces.IFileMetadata.Models;
 using MongoDB.Bson;
 using MongoDB.Bson.Serialization.Attributes;
-using MongoDB.Bson.Serialization.Serializers;
+using MongoDB.Bson.Serialization.IdGenerators;
 using Newtonsoft.Json;
 
 namespace AllocationStatementsApi.Services.Implementations.IFileMetadata.Models
@@ -17,8 +17,7 @@ namespace AllocationStatementsApi.Services.Implementations.IFileMetadata.Models
         /// Gets or sets cosmosDB document needs a property called 'id' to work as a primary key.
         /// </summary>
         [JsonProperty(PropertyName = "id")]
-        [BsonId]
-        [BsonRepresentation(BsonType.String)]
+        [BsonId(IdGenerator = typeof(StringObjectIdGenerator))]        
         public string Id { get; set; }
 
         /// <summary>
